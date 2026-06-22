@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* Keep the service rail open on the left while retaining its right-edge fade. */
+.service-carousel::before {
+  display: none;
+}
+
+:root {
+  --background: #f8f8f8;
+  --foreground: #171717;
+  --primary: #E02537;
+  --secondary: #0E2969;
+  --rare: #00CC95;
+  --txt-primary: #1E1E1E; /* fixed: removed extra # */
+  --txt-secondary: #74747a;
+  --border:#e5e5eb; 
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-rare: var(--rare);
+  --color-txt-primary: var(--txt-primary);
+  --color-txt-secondary: var(--txt-secondary);
+  --color-border: var(--border);
+  --font-sans: var(--font-poppins);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #f8f8f8;
+    --foreground: #f8f8f8;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-padding-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 8.5rem;
+  }
+}
+
+/* navbar */
+.mobile-menu-toggle:checked ~ .mobile-nav-menu {
+  max-height: 230px;
+  min-height: 230px;
+  margin-top: 1.55rem;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+  padding-bottom: 1.55rem;
+}
+
+.mobile-menu-toggle:checked ~ .mobile-nav-row .mobile-menu-button {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: #ffffff;
+}
+
+.mobile-menu-toggle:checked ~ .mobile-nav-row .mobile-menu-line-top {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.mobile-menu-toggle:checked ~ .mobile-nav-row .mobile-menu-line-middle {
+  width: 0;
+  opacity: 0;
+}
+
+.mobile-menu-toggle:checked ~ .mobile-nav-row .mobile-menu-line-bottom {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* services */
+@keyframes service-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes service-orbit-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 41, 105, 0.05), 0 0 0 18px rgba(14, 41, 105, 0.03);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(224, 37, 55, 0.04), 0 0 0 28px rgba(14, 41, 105, 0.04);
+  }
+}
+
+.service-card {
+  animation: service-card-enter 0.72s ease both;
+}
+
+.service-card-accent {
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  will-change: transform;
+}
+
+.service-card:hover .service-card-accent,
+.service-card:focus-within .service-card-accent {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.service-orbit {
+  animation: service-orbit-pulse 3.8s ease-in-out infinite;
+}
+
+.service-carousel::before,
+.service-carousel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 1.25rem;
+  z-index: 10;
+  width: clamp(3.75rem, 12vw, 9rem);
+  pointer-events: none;
+}
+
+.service-carousel::before {
+  left: -1px;
+  background: linear-gradient(90deg, var(--background) 0%, rgba(248, 248, 248, 0.92) 24%, rgba(248, 248, 248, 0) 100%);
+}
+
+.service-carousel::after {
+  right: -1px;
+  background: linear-gradient(270deg, var(--background) 0%, rgba(248, 248, 248, 0.92) 24%, rgba(248, 248, 248, 0) 100%);
+}
+
+.service-scroll {
+  scrollbar-width: none;
+}
+
+.service-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .service-scroll {
+    padding-inline: calc((100% - 82vw) / 2);
+    scroll-padding-inline: calc((100% - 82vw) / 2);
+  }
+}
+
+/* top universities */
+@keyframes university-halo-blink {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(14, 41, 105, 0.05),
+      0 0 0 22px rgba(14, 41, 105, 0.035),
+      0 0 0 44px rgba(0, 204, 149, 0.018);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(224, 37, 55, 0.045),
+      0 0 0 32px rgba(14, 41, 105, 0.045),
+      0 0 0 58px rgba(0, 204, 149, 0.035);
+  }
+}
+
+.university-logo-halo {
+  box-shadow:
+    0 0 0 0 rgba(14, 41, 105, 0.04),
+    0 0 0 22px rgba(14, 41, 105, 0.025),
+    0 0 0 44px rgba(0, 204, 149, 0.012);
+}
+
+.group:hover .university-logo-halo,
+.group:focus-within .university-logo-halo {
+  animation: university-halo-blink 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-orbit,
+  .group:hover .university-logo-halo,
+  .group:focus-within .university-logo-halo {
+    animation: none;
+  }
+
+  .service-card-accent {
+    transition: none;
+  }
+}
